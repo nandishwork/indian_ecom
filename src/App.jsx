@@ -8,11 +8,13 @@ import About from './pages/About';
 import Account from './pages/Account';
 import { CartProvider } from './context/CartContext';
 import CartDrawer from './components/CartDrawer';
+import ScrollToTop from './components/ScrollToTop';
 
 function App() {
   return (
     <CartProvider>
       <Router>
+        <ScrollToTop />
         <div className="min-h-screen">
           <CartDrawer />
           {/* Sticky Navbar */}

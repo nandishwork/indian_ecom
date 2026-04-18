@@ -22,6 +22,11 @@ const Navbar = () => {
     { name: 'About', path: '/about' },
   ];
 
+  const handleNavLinkClick = () => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    setIsMobileMenuOpen(false);
+  };
+
   return (
     <nav 
       className={`fixed top-0 w-full z-50 transition-all duration-500 bg-cream ${
@@ -40,6 +45,7 @@ const Navbar = () => {
                 className={({ isActive }) => 
                   `nav-link text-brandBlack ${isActive ? 'text-crimson font-bold' : ''}`
                 }
+                onClick={handleNavLinkClick}
               >
                 {link.name}
               </NavLink>
@@ -58,7 +64,7 @@ const Navbar = () => {
 
           {/* Center: Logo */}
           <div className="flex-shrink-0 flex items-center justify-center">
-            <Link to="/">
+            <Link to="/" onClick={handleNavLinkClick}>
               <h1 className="text-4xl md:text-5xl font-playfair font-black tracking-widest cursor-pointer select-none text-crimson">
                 Gajraa
               </h1>
@@ -103,7 +109,7 @@ const Navbar = () => {
               className={({ isActive }) => 
                 `block px-3 py-4 text-base font-medium text-brandBlack hover:text-crimson hover:bg-gold/5 rounded-lg transition-colors border-l-4 border-transparent hover:border-crimson ${isActive ? 'bg-gold/10 border-crimson text-crimson' : ''}`
               }
-              onClick={() => setIsMobileMenuOpen(false)}
+              onClick={handleNavLinkClick}
             >
               {link.name}
             </NavLink>
